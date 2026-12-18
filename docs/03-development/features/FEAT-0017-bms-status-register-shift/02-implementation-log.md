@@ -2,7 +2,7 @@
 
 - status: in_progress
 - owner: payhon
-- last_updated: 2026-04-30
+- last_updated: 2026-12-18
 - related_feature: FEAT-0017
 - version: v0.1.0
 
@@ -57,3 +57,13 @@
    - Web 端 BMS 面板已同步增加故障/告警/保护入口与弹层，来源与 UniApp 保持一致。
    - Frontend 与 UniApp 的 `readAllStatus()` 已在旧板兼容主流程外单独尝试读取 `0x135`，支持新板完整解析告警状态 32BIT；旧板读取失败时仍按零值回填，不中断轮询。
    - 后端与 Web 协议解析已补齐 `failureStatus` 字段、状态扁平化与事件跟踪前缀，并新增后端单测覆盖保护/失效/告警状态分段解析。
+13. 2026-11-17 移动端保护状态展示优化
+    - 按解析器的保护位顺序读取已触发项并复用中英文名称。无保护位数据时留空，已读取且没有触发时显示“无”。
+    - 摘要直接显示第一项，展开区仅显示其余已触发项。项数降至一项或零项时自动收起。
+    - 用现有整卡权限控制显示，覆盖微信小程序与 Android/iOS App 共用仪表盘。
+
+## 2026-12-18 Git 交付复核
+
+- 功能代码提交 `2017eeb` 已推送至 `fjbms-uniapp` 的 `origin/main`，最终远端 SHA 为 `14468d88fe668d7b025965f73dd7964e93d92dfb`。根仓库同步交付功能文档、看板和子仓指针。
+- `node node_modules/typescript/bin/tsc --noEmit --pretty false`、保护状态权限/实际卡片渲染、主动均衡实际 SFC 渲染及仪表盘 SFC 脚本/模板编译通过。另有主动均衡协议、寄存器读取、详情数据仲裁和轮询策略 4 组回归通过（使用现有 `../frontend/node_modules/.bin/tsx`）。
+- 本次未重新执行 HBuilderX 三平台构建、设备安装、真实 BLE/4G 或窄屏布局验收，未打包或发布客户端。历史平台编译记录保留，功能状态不提升。
