@@ -23,6 +23,10 @@
 ## 模块泳道看板
 
 ### 跨端（Web、Backend、Mobile）
+- [ ] `review` **FEAT-0083** BMS 历史数据增加设计、剩余及满充容量
+  - owner：payhon
+  - 2026-12-24 [规格](../03-development/features/FEAT-0083-bms-history-capacity/00-feature-spec.md)已实现。微信小程序和 App 随 SOC 上报三项容量（mAh），历史宽表、长表和 Excel 同步展示。查询一年、导出 31 天的限制不变。
+  - 2026-12-24 后台服务与 Web 已上线，核对生产进程、547 个文件、公网资源及登录页通过。移动端更新至 1.2.8（128），未打包或发布。待登录后业务和真机验收，详见[测试报告](../03-development/features/FEAT-0083-bms-history-capacity/03-test-report.md)及[发布与回滚记录](../03-development/features/FEAT-0083-bms-history-capacity/04-release-note.md)。
 - [ ] `review` **FEAT-0082** App 蓝牙连接弹窗
   - owner：payhon
   - 2026-12-21 已实现[弹窗管理与电池详情展示](../03-development/features/FEAT-0082-app-ble-popup/00-feature-spec.md)。管理员维护全局及 PACK 厂策略，按当前归属取图或 H5，同账号每块电池每次冷启动最多展示一次。

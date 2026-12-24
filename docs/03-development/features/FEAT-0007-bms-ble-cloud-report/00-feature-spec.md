@@ -2,7 +2,7 @@
 
 - status: in_progress
 - owner: payhon
-- last_updated: 2026-03-09
+- last_updated: 2026-12-24
 - related_feature: FEAT-0007
 - version: v0.2.1
 
@@ -13,7 +13,7 @@
 ## 2. 范围
 ### In Scope
 - 新增 `POST /api/v1/app/battery/report`，将 APP 上报写入 `telemetry_datas` 与 `telemetry_current_datas`。
-- APP 增加双层上报（核心 5s、快照 30s+状态变化）。
+- App 和微信小程序在蓝牙轮询成功时上报核心数据，首次、每 30 秒或状态变化时附带快照。SOC 同批上报设计容量、剩余容量和满充容量（mAh），详见 [FEAT-0083](../FEAT-0083-bms-history-capacity/00-feature-spec.md)。
 - 新增 APP 连接态同步接口 `POST /api/v1/app/battery/connection-status`（蓝牙连接/断开主动上报）。
 - APP 上报与连接态同步驱动 `devices.is_online`：蓝牙连接置在线、蓝牙断开主动置离线（含中继会话兜底）。
 - 后台 BMS Tab 增加云端优先展示与历史记录（曲线+快照时间线）。

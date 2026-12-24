@@ -2,7 +2,7 @@
 
 - status: in_progress
 - owner: payhon
-- last_updated: 2026-03-09
+- last_updated: 2026-12-24
 - related_feature: FEAT-0007
 - version: v0.2.1
 
@@ -52,7 +52,8 @@
 
 ## 3. UniApp 设计
 1. 上报触发：
-   - 核心包：每次轮询成功（5s）
+   - 核心包随每次成功的蓝牙轮询上报，默认轮询间隔 2 秒。
+   - SOC 同批上报 `designCapacityMah`、`remainingCapacityMah`、`fullCapacityMah`（mAh）。旧端缺少这些核心字段时，服务端从本次上报的 `snapshot.energy` 按项补足。旧服务明确拒绝容量字段时，客户端保留 SOC 和原始时间重试。详见 [FEAT-0083](../FEAT-0083-bms-history-capacity/01-technical-design.md)。
    - 快照包：30s 一次，或告警/保护/指示状态变更时立即上报
 2. 去重与容错：
    - 内存队列最多 100 条；
