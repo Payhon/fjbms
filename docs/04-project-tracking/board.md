@@ -23,6 +23,11 @@
 ## 模块泳道看板
 
 ### 跨端（Web、Backend、Mobile）
+- [ ] `review` **FEAT-0082** App 蓝牙连接弹窗
+  - owner：payhon
+  - 2026-12-21 已实现[弹窗管理与电池详情展示](../03-development/features/FEAT-0082-app-ble-popup/00-feature-spec.md)。管理员维护全局及 PACK 厂策略，按当前归属取图或 H5，同账号每块电池每次冷启动最多展示一次。
+  - 2026-12-23 生产 SQL 68、后端与 Web 更新完成。[测试报告](../03-development/features/FEAT-0082-app-ble-popup/03-test-report.md)记录接口、进程和公网资源校验。弹窗未启用。移动端版本更新为 1.2.7（127），未发布，待真实账号和 Android、iOS 蓝牙、H5 验收。
+  - [发布与回滚](../03-development/features/FEAT-0082-app-ble-popup/04-release-note.md)已记录生产备份。H5 会接收序列号，需核实目标域名。停用所有弹窗时同时关闭全局和独立启用的厂。
 - [ ] `review` **FEAT-0081** 质保展示与历史数据修正
   - owner：payhon
   - 2026-12-18：统一隐藏终端质保时长及到期日期，后台列表优先展示人工调整的起始日期。历史查询最长一年、导出保留 31 天，修正电压状态 BIT3。暂不做 APP 弹窗。
