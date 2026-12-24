@@ -2,7 +2,7 @@
 
 - status: review
 - owner: payhon
-- last_updated: 2026-11-18
+- last_updated: 2026-12-18
 - related_feature: FEAT-0012
 - version: v0.1.0
 
@@ -25,7 +25,7 @@
 - 不改动旧版设备详情页内的既有历史弹窗逻辑。
 
 ## 3. 业务规则
-1. 查询与导出时间范围均限制最大 31 天。
+1. 长表与宽表的单次查询最长一年，单次导出最长 31 天。时间边界见 [FEAT-0081](../FEAT-0081-warranty-and-history/01-technical-design.md)。
 2. 长表及其导出查询遥测与属性历史，保留逐项原始明细。宽表及其导出展示蓝牙板与 4G 板共用的核心遥测。
 3. 导出内容跟随当前视图模式（`long` 或 `wide`）。
 4. 通知对象仅任务创建人。

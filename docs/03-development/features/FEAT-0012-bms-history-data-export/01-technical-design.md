@@ -2,7 +2,7 @@
 
 - status: review
 - owner: payhon
-- last_updated: 2026-11-18
+- last_updated: 2026-12-18
 - related_feature: FEAT-0012
 - version: v0.1.0
 
@@ -45,7 +45,7 @@
 ### 2.5 安全与隔离
 - 统一基于 `claims.tenant_id` + 组织子树过滤设备范围。
 - 下载任务需校验任务归属（租户/创建人）。
-- 查询/导出均校验时间跨度不超过 31 天。
+- 前后端分别校验查询和导出跨度。查询最长一年，导出最多 31 天，均包含上限。详见 [FEAT-0081](../FEAT-0081-warranty-and-history/01-technical-design.md)。
 
 ### 2.6 宽表字段与分行
 

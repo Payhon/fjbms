@@ -22,6 +22,14 @@
 
 ## 模块泳道看板
 
+### 跨端（Web、Backend、Mobile）
+- [ ] `review` **FEAT-0081** 质保展示与历史数据修正
+  - owner：payhon
+  - 2026-12-18：统一隐藏终端质保时长及到期日期，后台列表优先展示人工调整的起始日期。历史查询最长一年、导出保留 31 天，修正电压状态 BIT3。暂不做 APP 弹窗。
+  - 2026-12-23 后端和 Web 已部署至生产，公网资源核验通过。Web 显式类型检查仍有 1780 条存量诊断，无新增。移动端未发布，待真机和真实账号验收。
+  - 风险与回滚：长跨度查询可能增加耗时。先回退 Web 再回退后端，移动端可独立回退，无新增迁移。
+  - 文档：`docs/03-development/features/FEAT-0081-warranty-and-history/`
+
 ### Mobile（`fjbms-uniapp/`）
 - [ ] `review` **FEAT-0079** 蓝牙扫描名称恢复
   - owner：payhon

@@ -2,7 +2,7 @@
 
 - status: review
 - owner: payhon
-- last_updated: 2026-07-01
+- last_updated: 2026-12-18
 - related_feature: FEAT-0062
 - version: v0.1.0
 
@@ -42,6 +42,7 @@
 7. Web 后台电池详情 BMS 模式新增“质保”Tab，具备页面元素权限控制。
 8. 电池首次激活时按 BMS 型号质保月数计算质保到期日；BMS 型号未配置有效月数时不自动生成到期日。
 9. 后台人工编辑质保信息后设置 `warranty_manual_override=true`，后续激活流程不覆盖人工到期日。
+10. 按 [FEAT-0081](../FEAT-0081-warranty-and-history/00-feature-spec.md)，所有客户的移动端卡片时间信息只展示激活日期。后台列表优先显示保存的质保开始日期，缺失时回退至激活日期。后台详情保留完整质保信息。
 
 ## 5. 风险与约束
 - PACK 质保卡片开关按小程序 AppID 生效，不按电池所属 PACK 逐张过滤。
